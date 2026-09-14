@@ -22,6 +22,8 @@ cd DrBench
 
 ## 📚 Citation
 
+Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff), with the [2025 arXiv preprint](https://arxiv.org/abs/2510.02190) as the preferred paper citation. The full author list follows the current arXiv record (revised January 2026); the original preprint was submitted in 2025.
+
 ```
 @article{yao2025drbench,
   title={Dr. Bench: A Multidimensional Evaluation for Deep Research Agents, from Answers to Reports},
