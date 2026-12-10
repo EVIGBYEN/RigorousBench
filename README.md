@@ -1,8 +1,8 @@
 # <img src="Figures/drbench_logo.png" alt="icon" width="45"/> Dr. Bench: A Multidimensional Evaluation for Deep Research Agents, from Answers to Reports
 
-### arXiv Preprint 2025
+[arXiv preprint, version 2](https://arxiv.org/abs/2510.02190v2) · [Benchmark dataset](https://huggingface.co/datasets/EVIGBYEN/DrBench)
 
-**Yang Yao Yixu Wang Yuxuan Zhang Yi Lu Tianle Gu Lingyu Li Dingyi Zhao Keming Wu Haozhe Wang Ping Nie Yan Teng**<br>
+**Yang Yao Yixu Wang Yuxuan Zhang Yi Lu Tianle Gu Lingyu Li Dingyi Zhao Keming Wu Haozhe Wang Ping Nie Yan Teng Yingchun Wang**<br>
 *Shanghai Artificial Intelligence Laboratory The University of Hong Kong Fudan University University of British Columbia University of Toronto Tsinghua University  Shanghai Jiao Tong University Hong Kong University of Science and Technology Peking University*
 
 
@@ -19,6 +19,26 @@ As an embodiment of intelligence evolution toward interconnected architectures, 
 git clone https://github.com/EVIGBYEN/DrBench.git
 cd DrBench
 ```
+
+## Inspect the benchmark data
+
+The [pinned Hugging Face release](https://huggingface.co/datasets/EVIGBYEN/DrBench/tree/72d7ec82cea3286c1e1195394450bd750dbc5dd5) and the repository's [`DrBench.jsonl`](DrBench.jsonl) contain the same 214 entries. Each row includes a task ID, query, query-specific rubrics, trustworthy-source links, and focus-anchor and focus-deviation keywords. The task ID's first two digits encode the domain listed in [Table 4](https://arxiv.org/html/2510.02190v2#A1.T4).
+
+Count the records and check the domain breakdown locally with standard Python:
+
+```python
+import json
+from collections import Counter
+from pathlib import Path
+
+rows = [json.loads(line) for line in Path("DrBench.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+assert len(rows) == len({row["uid"] for row in rows}) == 214
+print(dict(sorted(Counter(row["uid"][:2] for row in rows).items())))
+```
+
+## Run an evaluation
+
+[Section 4 of the paper](https://arxiv.org/html/2510.02190v2#S4) specifies semantic quality, topical focus, retrieval trustworthiness, and their aggregation. The [evaluation notebook](MultidimensionalEvaluation.ipynb) expects model-generated reports, retrieval annotations, and a judge configuration. Its example report and log files represent inputs to prepare separately for your run. Record the dataset revision, judge, and scoring settings when reporting results.
 
 ## 📚 Citation
 
